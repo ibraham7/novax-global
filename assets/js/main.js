@@ -4,224 +4,9 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const WHATSAPP = "900000000000"; // TODO: رقم واتساب الشركة
 
-  /* ---------- i18n ---------- */
-  const EN = {
-    "mk.label": "Export destinations",
-    "top.msg": "Direct from Türkiye's factories to the Gulf, the Middle East and Europe",
-    "nav.about": "About", "nav.collections": "Collections", "nav.process": "Export Process",
-    "nav.regions": "Markets", "nav.contact": "Contact",
-    "cta.quote": "Request a Quote", "cta.explore": "Explore Collections", "cta.catalog": "Get the Catalog",
-    "cta.wa": "Chat on WhatsApp",
-    "hero.eyebrow": "From Türkiye to the World", "hero.l1": "Luxury Turkish furniture,",
-    "hero.l2": "crafted with care, <em>exported</em>", "hero.l3": "everywhere.",
-    "hero.lead": "We source the finest pieces from Türkiye's top factories and handle quality, packing, shipping and customs — delivered to your door across the Gulf, the Middle East and Europe.",
-    "about.badge": "Made in Türkiye", "about.eyebrow": "About Us",
-    "about.title": "Your direct bridge to <em>Türkiye's finest</em> furniture makers",
-    "about.p": "NovaX Global is a specialist export house connecting buyers, developers and showroom owners worldwide with leading furniture factories in İnegöl, Istanbul and Kayseri. We remove the distance, the language barrier and the guesswork — with factory pricing and factory quality.",
-    "about.chip.t": "Inspected before shipping", "about.chip.d": "Every piece checked and photographed for you",
-    "about.r1": "Factory", "about.r2": "Inspection", "about.r3": "Shipping", "about.r4": "Your door", "about.cta": "How we work",
-    "p1.t": "Factory Direct", "p1.d": "No middlemen, factory prices.",
-    "p2.t": "Strict Quality Control", "p2.d": "Every piece inspected before loading.",
-    "p3.t": "Shipping & Customs", "p3.d": "Sea and land freight to your warehouse.",
-    "p4.t": "Made to Order", "p4.d": "Your sizes, fabrics and finishes.",
-    "coll.eyebrow": "Collections", "coll.title": "Every room deserves <em>a Turkish piece</em>",
-    "coll.hint": "Hover a collection to open it", "coll.models": "models", "coll.model": "model",
-    "proc.now": "Current stage", "proc.cta": "Start your project",
-    "c1.t": "Sofa Sets", "c1.d": "Modern and classic sets in premium fabrics and custom colours.",
-    "c2.t": "Corner Sofas", "c2.d": "Comfortable corners in flexible sizes for any space.",
-    "c3.t": "Modular Sofas", "c3.d": "Separate pieces arranged your way — ideal for showrooms and projects.",
-    "c4.t": "Hotels & Projects", "c4.d": "Full fit-out for hotel lounges, serviced apartments and offices.",
-    "c5.t": "Modern Luxury", "c5.d": "Gold accents, velvet and details that make a statement.",
-    "c6.t": "Tea & Garden Sets", "c6.d": "Bergères, chairs and light sets for indoors and out.",
-    "s1": "Export Countries", "s2": "Partner Factories", "s3": "Containers Shipped", "s4": "Years of Experience",
-    "proc.eyebrow": "Export Process", "proc.title": "From your idea to <em>your warehouse</em> in six steps",
-    "proc.lead": "One team with you from the first message to the last delivered piece — in your language, fully transparent.",
-    "st1.t": "Consultation", "st1.d": "We learn your project, budget and target market.",
-    "st2.t": "Selection & Design", "st2.d": "Catalogs, samples and showroom or factory visits — in person or by video.",
-    "st3.t": "Quote & Contract", "st3.d": "A clear offer at factory prices with written payment and delivery terms.",
-    "st4.t": "Production Tracking", "st4.d": "Regular photo reports from the production line.",
-    "st5.t": "QC & Packing", "st5.d": "Piece-by-piece inspection and export-grade packing.",
-    "st6.t": "Shipping & Delivery", "st6.d": "Container loading, customs paperwork and door delivery.",
-    "reg.eyebrow": "Our Markets", "reg.title": "Türkiye at the centre, <em>the world</em> our destination",
-    "reg.lead": "From our warehouses in Türkiye we ship by land and sea to four main regions. Pick yours to see the route.",
-    "show.lead": "A selection of the models our clients in the Gulf and Europe order most. Drag or use the arrows to browse.",
-    "reg.live": "Active routes", "reg.drag": "Drag to spin the globe",
-    "r1.t": "Arabian Gulf", "r1.d": "Saudi Arabia · UAE · Qatar · Kuwait · Oman · Bahrain",
-    "r2.t": "Middle East", "r2.d": "Iraq · Jordan · Lebanon · Syria",
-    "r3.t": "North Africa", "r3.d": "Libya · Algeria · Morocco · Tunisia · Egypt",
-    "r4.t": "Europe", "r4.d": "Germany · France · Netherlands · Belgium · UK",
-    "show.eyebrow": "Selected", "show.title": "Designs that <em>make the difference</em>",
-    "tag.living": "Living", "sp.hint": "Hover the dots to explore the details",
-    "sp.eyebrow": "Product Spotlight", "sp.title": "Details you <em>feel</em> before you see",
-    "sp.set": "Sofa Set", "sp.berg": "Bergère", "sp.three": "3-Seater", "sp.len": "Length", "sp.hei": "Height", "sp.dep": "Depth",
-    "sp.fab": "Fabric", "sp.custom": "All sizes, fabrics and colours can be customised to order.", "sp.ask": "Ask for price",
-    "cat.eyebrow": "Catalog 2026", "cat.title": "All our collections in <em>one catalog</em>",
-    "cat.f1": "Up-to-date export prices", "cat.f2": "Dimensions for every piece", "cat.f3": "Available fabric colours", "cat.f4": "Shipping and delivery terms",
-    "cat.note": "We send the catalog on WhatsApp. No spam.", "cat.hint": "Hover to open the catalog",
-    "cat.lead": "Request the full catalog with export pricing — delivered within hours by WhatsApp or email.",
-    "ct.eyebrow": "Contact", "ct.title": "Let's start <em>your next project</em>",
-    "ct.wa": "WhatsApp", "ct.mail": "Email", "ct.addr": "Head Office", "ct.addrv": "Istanbul, Türkiye",
-    "f.name": "Full name", "f.company": "Company", "f.phone": "Phone / WhatsApp", "f.country": "Country",
-    "f.type": "Request type", "f.msg": "Details (quantities, sizes, delivery date)",
-    "f.send": "Send via WhatsApp", "f.note": "We reply to every request within 24 hours.",
-    "o1": "Sofa sets", "o2": "Corner sofas", "o3": "Modular", "o4": "Hotel / commercial project", "o5": "Outdoor & tea sets", "o6": "Other",
-    "ct.lead": "Send us your request and a consultant who speaks your language will reply with a clear quote.",
-    "ct.copy": "Copy", "ct.formT": "Request a quote", "ct.formD": "Takes less than a minute",
-    "f.err": "Please fill in your name, phone and country, and pick a request type.",
-    "f.ok": "WhatsApp is open with your request ready. Press send there to complete it.",
-    "ft.about": "Exporting luxury Turkish furniture from the factory to the world.",
-    "ft.ctaEy": "Ready to start?", "ft.ctaT": "Let's furnish your <em>next project</em> together",
-    "ft.company": "Company", "ft.coll": "Collections", "ft.rights": "All rights reserved."
-  };
-  const TR = {
-    "mk.label": "İhracat noktaları",
-    "top.msg": "Türkiye'nin fabrikalarından doğrudan Körfez'e, Orta Doğu'ya ve Avrupa'ya",
-    "nav.about": "Hakkımızda",
-    "nav.collections": "Koleksiyonlar",
-    "nav.process": "İhracat Süreci",
-    "nav.regions": "Pazarlar",
-    "nav.contact": "İletişim",
-    "cta.quote": "Teklif İste",
-    "cta.explore": "Koleksiyonları Keşfet",
-    "cta.catalog": "Kataloğu Al",
-    "cta.wa": "WhatsApp'tan Yazın",
-    "hero.eyebrow": "Türkiye'den Dünyaya",
-    "hero.l1": "Lüks Türk mobilyası,",
-    "hero.l2": "özenle üretilir, <em>ihraç edilir</em>",
-    "hero.l3": "her yere.",
-    "hero.lead": "Türkiye'nin en iyi fabrikalarından seçtiğimiz parçaları, kalite kontrolünden paketlemeye, nakliyeden gümrüğe kadar biz yönetiyoruz. Mobilyanız Körfez'de, Orta Doğu'da ve Avrupa'da kapınıza ulaşır.",
-    "about.badge": "Türkiye'de Üretildi",
-    "about.eyebrow": "Hakkımızda",
-    "about.title": "Türkiye'nin <em>en iyi mobilya üreticilerine</em> doğrudan köprünüz",
-    "about.p": "NovaX Global; dünyanın dört bir yanındaki alıcıları, geliştiricileri ve showroom sahiplerini İnegöl, İstanbul ve Kayseri'deki önde gelen mobilya fabrikalarıyla buluşturan uzman bir ihracat firmasıdır. Mesafeyi, dil engelini ve belirsizliği ortadan kaldırıyoruz; fabrika fiyatı ve fabrika kalitesiyle.",
-    "about.chip.t": "Sevkiyattan önce kontrol",
-    "about.chip.d": "Her parça kontrol edilir ve sizin için fotoğraflanır",
-    "about.r1": "Fabrika",
-    "about.r2": "Kontrol",
-    "about.r3": "Nakliye",
-    "about.r4": "Kapınız",
-    "about.cta": "Nasıl çalışıyoruz?",
-    "p1.t": "Doğrudan Fabrikadan",
-    "p1.d": "Aracı yok, fabrika fiyatı.",
-    "p2.t": "Sıkı Kalite Kontrol",
-    "p2.d": "Her parça yüklemeden önce kontrol edilir.",
-    "p3.t": "Nakliye ve Gümrük",
-    "p3.d": "Deniz ve kara yoluyla deponuza teslim.",
-    "p4.t": "Siparişe Özel Üretim",
-    "p4.d": "Ölçü, kumaş ve renk size göre.",
-    "coll.eyebrow": "Koleksiyonlar",
-    "coll.title": "Her odanın hakkı <em>bir Türk parçası</em>",
-    "coll.hint": "Açmak için bir koleksiyonun üzerine gelin",
-    "coll.models": "model",
-    "coll.model": "model",
-    "proc.now": "Mevcut aşama",
-    "proc.cta": "Projenizi başlatın",
-    "c1.t": "Koltuk Takımları",
-    "c1.d": "Birinci sınıf kumaşlarla ve özel renklerle modern ve klasik takımlar.",
-    "c2.t": "Köşe Koltuklar",
-    "c2.d": "Her alana uyan esnek ölçülerde rahat köşe takımları.",
-    "c3.t": "Modüler Koltuklar",
-    "c3.d": "İstediğiniz gibi dizilen ayrı parçalar; showroom ve projeler için ideal.",
-    "c4.t": "Oteller ve Projeler",
-    "c4.d": "Otel lobileri, apart daireler ve ofisler için komple donatım.",
-    "c5.t": "Modern Lüks",
-    "c5.d": "Altın detaylar, kadife ve fark yaratan ayrıntılar.",
-    "c6.t": "Çay ve Bahçe Takımları",
-    "c6.d": "İç ve dış mekân için berjerler, sandalyeler ve hafif takımlar.",
-    "s1": "İhracat Yapılan Ülke",
-    "s2": "Ortak Fabrika",
-    "s3": "Gönderilen Konteyner",
-    "s4": "Yıllık Deneyim",
-    "proc.eyebrow": "İhracat Süreci",
-    "proc.title": "Fikrinizden <em>deponuza</em> altı adımda",
-    "proc.lead": "İlk mesajdan son parçanın teslimine kadar tek bir ekip yanınızda; kendi dilinizde ve tam şeffaflıkla.",
-    "st1.t": "Danışmanlık",
-    "st1.d": "Projenizi, bütçenizi ve hedef pazarınızı anlıyoruz.",
-    "st2.t": "Seçim ve Tasarım",
-    "st2.d": "Kataloglar, numuneler, showroom ve fabrika ziyaretleri; yüz yüze veya görüntülü.",
-    "st3.t": "Teklif ve Sözleşme",
-    "st3.d": "Fabrika fiyatlarıyla net bir teklif; yazılı ödeme ve teslimat koşulları.",
-    "st4.t": "Üretim Takibi",
-    "st4.d": "Üretim hattından düzenli fotoğraflı raporlar.",
-    "st5.t": "Kalite Kontrol ve Paketleme",
-    "st5.d": "Parça parça kontrol ve ihracat standardında paketleme.",
-    "st6.t": "Nakliye ve Teslimat",
-    "st6.d": "Konteyner yükleme, gümrük evrakları ve kapıya teslim.",
-    "reg.eyebrow": "Pazarlarımız",
-    "reg.title": "Merkezde Türkiye, <em>hedefte dünya</em>",
-    "reg.lead": "Türkiye'deki depolarımızdan dört ana bölgeye kara ve deniz yoluyla sevk ediyoruz. Güzergâhı görmek için bölgenizi seçin.",
-    "show.lead": "Körfez ve Avrupa'daki müşterilerimizin en çok sipariş ettiği modellerden bir seçki. Gezinmek için sürükleyin veya okları kullanın.",
-    "reg.live": "Aktif güzergâhlar",
-    "reg.drag": "Küreyi döndürmek için sürükleyin",
-    "r1.t": "Körfez Ülkeleri",
-    "r1.d": "Suudi Arabistan · BAE · Katar · Kuveyt · Umman · Bahreyn",
-    "r2.t": "Orta Doğu",
-    "r2.d": "Irak · Ürdün · Lübnan · Suriye",
-    "r3.t": "Kuzey Afrika",
-    "r3.d": "Libya · Cezayir · Fas · Tunus · Mısır",
-    "r4.t": "Avrupa",
-    "r4.d": "Almanya · Fransa · Hollanda · Belçika · Birleşik Krallık",
-    "show.eyebrow": "Seçilmiş",
-    "show.title": "Fark yaratan <em>tasarımlar</em>",
-    "tag.living": "Oturma",
-    "sp.hint": "Detayları keşfetmek için noktaların üzerine gelin",
-    "sp.eyebrow": "Öne Çıkan Ürün",
-    "sp.title": "Görmeden önce <em>hissedeceğiniz</em> detaylar",
-    "sp.set": "Koltuk Takımı",
-    "sp.berg": "Berjer",
-    "sp.three": "3'lü Koltuk",
-    "sp.len": "Uzunluk",
-    "sp.hei": "Yükseklik",
-    "sp.dep": "Derinlik",
-    "sp.fab": "Kumaş",
-    "sp.custom": "Tüm ölçüler, kumaşlar ve renkler siparişe göre özelleştirilebilir.",
-    "sp.ask": "Fiyat sorun",
-    "cat.eyebrow": "Katalog 2026",
-    "cat.title": "Tüm koleksiyonlarımız <em>tek katalogda</em>",
-    "cat.f1": "Güncel ihracat fiyatları",
-    "cat.f2": "Her parçanın ölçüleri",
-    "cat.f3": "Mevcut kumaş renkleri",
-    "cat.f4": "Nakliye ve teslimat koşulları",
-    "cat.note": "Kataloğu WhatsApp'tan gönderiyoruz. Spam yok.",
-    "cat.hint": "Kataloğu açmak için üzerine gelin",
-    "cat.lead": "İhracat fiyatlarıyla tam kataloğu isteyin; birkaç saat içinde WhatsApp veya e-posta ile size ulaşsın.",
-    "ct.eyebrow": "İletişim",
-    "ct.title": "<em>Bir sonraki projenize</em> başlayalım",
-    "ct.wa": "WhatsApp",
-    "ct.mail": "E-posta",
-    "ct.addr": "Merkez Ofis",
-    "ct.addrv": "İstanbul, Türkiye",
-    "f.name": "Ad soyad",
-    "f.company": "Şirket",
-    "f.phone": "Telefon / WhatsApp",
-    "f.country": "Ülke",
-    "f.type": "Talep türü",
-    "f.msg": "Detaylar (adet, ölçü, teslim tarihi)",
-    "f.send": "WhatsApp ile gönder",
-    "f.note": "Tüm taleplere 24 saat içinde yanıt veriyoruz.",
-    "o1": "Koltuk takımları",
-    "o2": "Köşe koltuklar",
-    "o3": "Modüler",
-    "o4": "Otel / ticari proje",
-    "o5": "Bahçe ve çay takımları",
-    "o6": "Diğer",
-    "ct.lead": "Talebinizi gönderin; dilinizi konuşan bir danışman net bir teklifle size dönsün.",
-    "ct.copy": "Kopyala",
-    "ct.formT": "Teklif talebi",
-    "ct.formD": "Bir dakikadan az sürer",
-    "f.err": "Lütfen adınızı, telefonunuzu ve ülkenizi girin ve bir talep türü seçin.",
-    "f.ok": "WhatsApp talebiniz hazır şekilde açıldı. Tamamlamak için orada gönder'e basın.",
-    "ft.about": "Lüks Türk mobilyasını fabrikadan dünyaya ihraç ediyoruz.",
-    "ft.ctaEy": "Başlamaya hazır mısınız?",
-    "ft.ctaT": "<em>Bir sonraki projenizi</em> birlikte döşeyelim",
-    "ft.company": "Şirket",
-    "ft.coll": "Koleksiyonlar",
-    "ft.rights": "Tüm hakları saklıdır."
-  };
-  const AR = {};
-  $$("[data-i18n]").forEach(el => AR[el.dataset.i18n] = el.textContent);
-  $$("[data-i18n-html]").forEach(el => AR[el.dataset.i18nHtml] = el.innerHTML);
-  const DICTS = { ar: AR, en: EN, tr: TR };
+  /* ---------- i18n: the dictionaries live in assets/js/i18n.js ---------- */
+  const DICTS = window.NX_I18N;
+  const AR = DICTS.ar, EN = DICTS.en, TR = DICTS.tr;
   const curLang = () => document.documentElement.lang;
 
   $$(".btn > span[data-i18n]").forEach(sp => {
@@ -253,13 +38,32 @@
   syncRolls();
   let activeLink = null, moveInd = () => {};
 
-  function setLang(lang) {
+  const pathOf = lang => { const l = $(`link[rel="alternate"][hreflang="${lang}"]`); try { return l ? new URL(l.href).pathname : null; } catch (e) { return null; } };
+  function setLang(lang, opts = {}) {
     const dict = DICTS[lang] || AR;
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     $$("[data-i18n]").forEach(el => { const v = dict[el.dataset.i18n]; if (v) el.textContent = v; });
     $$("[data-i18n-html]").forEach(el => { const v = dict[el.dataset.i18nHtml]; if (v) el.innerHTML = v; });
-    $$(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    $$("[data-i18n-alt]").forEach(el => { const v = dict[el.dataset.i18nAlt]; if (v) el.alt = v; });
+    $$("[data-i18n-label]").forEach(el => { const v = dict[el.dataset.i18nLabel]; if (v) el.setAttribute("aria-label", v); });
+    $$("[data-alt-set]").forEach(el => { el.alt = `${el.dataset.altSet} — ${dict["sp.set"]}`; });
+    $$(".lang a").forEach(b => {
+      b.classList.toggle("active", b.dataset.lang === lang);
+      // the links were written relative to the page that was loaded; make them absolute paths so they stay right after switching
+      const p = pathOf(b.dataset.lang); if (p && /^https?:$/.test(location.protocol)) b.setAttribute("href", p);
+    });
+    // keep the head in step with the visible language
+    document.title = dict["meta.title"];
+    const setMeta = (sel, attr, v) => { const el = $(sel); if (el && v) el.setAttribute(attr, v); };
+    setMeta('meta[name="description"]', "content", dict["meta.desc"]);
+    setMeta('meta[property="og:title"]', "content", dict["meta.title"]);
+    setMeta('meta[property="og:description"]', "content", dict["meta.desc"]);
+    setMeta('meta[name="twitter:title"]', "content", dict["meta.title"]);
+    setMeta('meta[name="twitter:description"]', "content", dict["meta.desc"]);
+    setMeta('meta[property="og:image:alt"]', "content", dict["og.alt"]);
+    const self = $(`link[rel="alternate"][hreflang="${lang}"]`);
+    if (self) { setMeta('link[rel="canonical"]', "href", self.href); setMeta('meta[property="og:url"]', "content", self.href); }
     splitWords();
     syncRolls();
     try { buildMarquee(); } catch (e) { /* not built yet on first load */ }
@@ -268,10 +72,19 @@
     try { $("#pmTitle").textContent = $$(".pstep h3")[Math.max(pCurrent, 0)].textContent; } catch (e) { /* timeline not ready yet */ }
     if (window.__cfLayout) window.__cfLayout();
     requestAnimationFrame(() => moveInd(activeLink));
-    try { localStorage.setItem("nx-lang", lang); } catch (e) {}
   }
-  $$(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-  try { const saved = localStorage.getItem("nx-lang"); if (saved && saved !== "ar") setLang(saved); } catch (e) {}
+  // the toggle is made of real links (so crawlers can follow them); here they switch instantly instead of reloading
+  const langOf = path => /\/en\/(index\.html)?$/.test(path) ? "en" : /\/tr\/(index\.html)?$/.test(path) ? "tr" : "ar";
+  $$(".lang a").forEach(a => a.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    const lang = a.dataset.lang;
+    if (lang === curLang()) return;
+    setLang(lang);
+    const to = pathOf(lang);
+    try { if (to) history.pushState({ lang }, "", to + location.hash); } catch (err) { /* file:// preview: the URL stays */ }
+  }));
+  addEventListener("popstate", () => { const l = langOf(location.pathname); if (l !== curLang()) setLang(l); });
 
   /* ---------- Preloader ---------- */
   $("#loaderWord").innerHTML = [..."NOVAX"].map((c, i) => `<span style="animation-delay:${1.05 + i * .09}s">${c}</span>`).join("");
@@ -825,10 +638,20 @@
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   });
 
+  /* ---------- FAQ accordion ---------- */
+  $$(".faq__item").forEach(item => {
+    const btn = $("button", item);
+    btn.addEventListener("click", () => {
+      const open = !item.classList.contains("open");
+      $$(".faq__item.open").forEach(o => { o.classList.remove("open"); $("button", o).setAttribute("aria-expanded", "false"); });
+      item.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
+
   /* ---------- Quote form → WhatsApp ---------- */
   const qForm = $("#quoteForm"), qMsg = $("#qMsg");
-  const MSG_AR = { "f.err": "يرجى تعبئة الاسم ورقم الهاتف والدولة واختيار نوع الطلب.", "f.ok": "فتحنا لك واتساب برسالة جاهزة. اضغط إرسال هناك لإتمام الطلب." };
-  const T = k => curLang() === "ar" ? (AR[k] || MSG_AR[k]) : (DICTS[curLang()] || EN)[k];
+  const T = k => (DICTS[curLang()] || AR)[k];
   const required = ["name", "phone", "country"];
   function qProgress() {
     const f = new FormData(qForm), keys = ["name", "company", "phone", "country", "type", "msg"];
